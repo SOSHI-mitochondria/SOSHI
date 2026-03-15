@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Society Cricket Scorer</title>
+<style>
+body{
+font-family: Arial;
+text-align:center;
+background:#f4f4f4;
+}
+button{
+font-size:18px;
+padding:10px;
+margin:4px;
+}
+.score{
+font-size:32px;
+margin:15px;
+}
+</style>
+</head>
+<body>
+
+<h2>Society Cricket Scorer</h2>
+
+Team A:
+<input id="teamA"><br><br>
+
+Team B:
+<input id="teamB"><br><br>
+
+Overs:
+<input id="overs" type="number" value="6"><br><br>
+
+<button onclick="startMatch()">Start Match</button>
+
+<hr>
+
+<div class="score" id="score">0 / 0</div>
+<div id="oversDisplay">Overs: 0.0</div>
+
+<h3>Ball Result</h3>
+
+<button onclick="run(0)">0</button>
+<button onclick="run(1)">1</button>
+<button onclick="run(2)">2</button>
+<button onclick="run(3)">3</button>
+<button onclick="run(4)">4</button>
+<button onclick="run(6)">6</button>
+
+<br>
+
+<button onclick="run(8)">Board Hit (8)</button>
+<button onclick="run(10)">Hoop (10)</button>
+
+<br>
+
+<button onclick="wide()">Wide</button>
+<button onclick="noball()">No Ball</button>
+<button onclick="wicket()">Wicket</button>
+
+<script>
+
+let runs = 0
+let wickets = 0
+let balls = 0
+
+function startMatch(){
+runs = 0
+wickets = 0
+balls = 0
+update()
+}
+
+function run(r){
+runs += r
+balls++
+update()
+}
+
+function wicket(){
+wickets++
+balls++
+update()
+}
+
+function wide(){
+runs += 1
+update()
+}
+
+function noball(){
+runs += 1
+update()
+}
+
+function update(){
+
+let overs = Math.floor(balls/6)
+let ball = balls % 6
+
+document.getElementById("score").innerHTML =
+runs + " / " + wickets
+
+document.getElementById("oversDisplay").innerHTML =
+"Overs: " + overs + "." + ball
+
+}
+
+</script>
+
+</body>
+</html>
